@@ -24,6 +24,16 @@ cargo build --release        # all binaries
 cargo install --path crates/cli  # install devme to ~/.cargo/bin
 ```
 
+`cargo build --release` does not update the installed binary. When a change does not show at run time,
+run `which -a devme`: an older install in `~/.local/bin` can come first on the PATH.
+
+## Gotchas
+
+- `devme restart <svc>` does not reload `devme.toml`. Run `devme down`, then `devme up`.
+- In a service `cmd` such as `sh -c "... && tool"`, write `exec tool`. Without it, the child keeps its
+  port after a crash.
+- Daemons from earlier sessions stay alive. Stop only the ones that you started.
+
 ## Testing the TUI
 
 Unit render tests (ratatui `TestBackend`) cover frame *shape*; they don't
